@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"d:\\\\\\\\os-main\" -type f \\\\\\( -name \"*.c\" -o -name \"*.h\" -o -name \"*.asm\" \\\\\\))",
+      "Bash(find \"d:\\\\\\\\os-main\\\\\\\\src\\\\\\\\kernel\" -maxdepth 1 -type d)",
+      "Bash(find \"d:\\\\\\\\os-main\\\\\\\\src\" -type f -name \"*.c\" -o -name \"*.h\")",
+      "Bash(grep -r \"desktop\\\\|GUI\\\\|window\\\\|graphic\" \"d:\\\\\\\\os-main\\\\\\\\src\")",
+      "Bash(ls -la \"d:\\\\\\\\os-main\\\\\\\\src\\\\\\\\user\")",
+      "Bash(ls -la \"d:\\\\\\\\os-main\\\\\\\\src\\\\\\\\kernel\\\\\\\\vfs\")",
+      "Bash(ls -la \"d:\\\\\\\\os-main\\\\\\\\src\\\\\\\\bootloader\")",
+      "Bash(cmd /c \"gcc --version 2>&1\")",
+      "Bash(cmd /c \"make --version 2>&1\")"
+    ]
+  }
+}

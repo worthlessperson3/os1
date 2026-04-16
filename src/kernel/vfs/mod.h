@@ -1,0 +1,9 @@
+#pragma once
+#include "type.h"
+#include "method.h"
+#include "../fs/mod.h"
+#include "../ds/mod.h"
+#include "../memory/mod.h"
+#include "../lib/mod.h"
+#include "../device/mod.h"
+#include "../console/type.h"
