@@ -587,5 +587,5 @@ void InitializeGfsAdapter() {
     VfsRegisterFileSystem(&gfsVfs);
     VfsMount("/", &gfsVfs, &gfsRootNode);
 
-    Info("GFS adapter initialized and mounted at /");
+    Printf("GFS adapter initialized and mounted at /");
 }

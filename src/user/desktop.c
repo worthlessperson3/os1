@@ -232,7 +232,7 @@ static void LaunchTerminal() {
     if (idx < 0) return;
     u32 pid = Fork();
     if (pid == 0) {
-        gshell();
+        shell();
         Exit(0);
     }
     gWindows[idx].child_pid = (int)pid;
@@ -327,7 +327,8 @@ void DesktopTick() {
         if (gMouseX < 0) gMouseX = 0;
         if (gMouseX >= SCREEN_W) gMouseX = SCREEN_W - 1;
         if (gMouseY < 1) gMouseY = 1;
-        if (gMouseY > DESKTOP_Y2) gMouseY = DESKTOP_Y2;
+        if (gMouseY >= SCREEN_H) gMouseY = SCREEN_H - 1;  // ← 改成 24,允许到达任务栏
+        // (gMouseY > DESKTOP_Y2) gMouseY = DESKTOP_Y2;
 
         u8 prev = gMouseButtons;
         gMouseButtons = me.buttons;
@@ -339,6 +340,8 @@ void DesktopTick() {
         if (gDragging >= 0 && (gMouseButtons & 0x01))
             WmMoveWindow(gDragging, me.dx, -me.dy);
     }
+
+    
 
     RenderClear(MAKE_ATTR(COLOR_BLACK, COLOR_DARK_GRAY));
     RenderMenubar();

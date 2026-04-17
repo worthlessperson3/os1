@@ -84,4 +84,7 @@ void InitializeMouse() {
 
     SetInterruptHandler(0x2C, mouseHandler);
     SetInterrupt(0x2C);
+
+    WriteByte(0x21, ReadByte(0x21) & ~(1 << 2));
+
 }

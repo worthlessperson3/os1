@@ -68,10 +68,10 @@ static void syscallVgaWrite(u16* buf, u32 offset, u32 count) {
     }
 }
 
-typedef struct { i8 dx; i8 dy; u8 buttons; } SyscallMouseEvent;
+//typedef struct { i8 dx; i8 dy; u8 buttons; } SyscallMouseEvent;
 
-static u32 syscallReadMouse(SyscallMouseEvent* out) {
-    extern u32 ReadMouseEvent(SyscallMouseEvent* out);
+static u32 syscallReadMouse(MouseEvent* out) {
+    //extern u32 ReadMouseEvent(SyscallMouseEvent* out);
     return ReadMouseEvent(out);
 }
 
@@ -138,7 +138,7 @@ u32 TrapHandler(u32 syscallNum, u32 arg1, u32 arg2, u32 arg3) {
             syscallVgaWrite((u16*)arg1, (u32)arg2, (u32)arg3);
             break;
         case SYSCALL_READ_MOUSE:
-            return syscallReadMouse((SyscallMouseEvent*)arg1);
+            return syscallReadMouse((MouseEvent*)arg1);
         case SYSCALL_GET_PROCS:
             return syscallGetProcs((u32*)arg1, (u8*)arg2, (u32)arg3);
         case SYSCALL_READ_DIR:

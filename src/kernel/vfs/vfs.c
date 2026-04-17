@@ -37,18 +37,18 @@ void InitializeVfs() {
     }
 
     registeredFsCount = 0;
-    Info("VFS initialized");
+    Printf("VFS initialized");
 }
 
 // ==================== 文件系统注册与挂载 ====================
 
 Boolean VfsRegisterFileSystem(VfsFileSystem* fs) {
     if (registeredFsCount >= VFS_MAX_MOUNT) {
-        Error("VfsRegisterFileSystem: too many file systems");
+        Printf("VfsRegisterFileSystem: too many file systems");
         return FALSE;
     }
     registeredFs[registeredFsCount++] = fs;
-    Info("VFS: registered filesystem '%s'", fs->Name);
+    Printf("VFS: registered filesystem '%s'", fs->Name);
     return TRUE;
 }
 
@@ -59,11 +59,11 @@ Boolean VfsMount(const char* path, VfsFileSystem* fs, VfsNode* root) {
             mountTable[i].MountRoot = root;
             mountTable[i].Fs = fs;
             mountTable[i].Used = TRUE;
-            Info("VFS: mounted '%s' at '%s'", fs->Name, path);
+            Printf("VFS: mounted '%s' at '%s'", fs->Name, path);
             return TRUE;
         }
     }
-    Error("VfsMount: no free mount slot");
+    Printf("VfsMount: no free mount slot");
     return FALSE;
 }
 
