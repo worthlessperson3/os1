@@ -363,7 +363,7 @@ void desktop() {
     gMouseButtons = 0;
     gStartMenuOpen = 0;
     gDragging = -1;
-
+    
     while (1) {
         DesktopTick();
         Yield();

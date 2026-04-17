@@ -40,6 +40,31 @@ static void mouseHandler(int vector) {
     if (mousePacketIdx == 3) {
         mousePacketIdx = 0;
         if (mousePacket[0] & 0x08) {
+            // // 调试:打印原始数据包(十六进制)
+            // char debug[50];
+            // debug[0] = 'P'; debug[1] = 'K'; debug[2] = 'T'; debug[3] = ':';
+            // debug[4] = ' '; debug[5] = 'P'; debug[6] = '0'; debug[7] = '=';
+            // // P0 高4位
+            // u8 h = mousePacket[0] >> 4;
+            // debug[8] = (h < 10) ? ('0' + h) : ('A' + h - 10);
+            // // P0 低4位
+            // u8 l = mousePacket[0] & 0x0F;
+            // debug[9] = (l < 10) ? ('0' + l) : ('A' + l - 10);
+            
+            // debug[10] = ' '; debug[11] = 'P'; debug[12] = '1'; debug[13] = '=';
+            // h = mousePacket[1] >> 4;
+            // debug[14] = (h < 10) ? ('0' + h) : ('A' + h - 10);
+            // l = mousePacket[1] & 0x0F;
+            // debug[15] = (l < 10) ? ('0' + l) : ('A' + l - 10);
+            
+            // debug[16] = ' '; debug[17] = 'P'; debug[18] = '2'; debug[19] = '=';
+            // h = mousePacket[2] >> 4;
+            // debug[20] = (h < 10) ? ('0' + h) : ('A' + h - 10);
+            // l = mousePacket[2] & 0x0F;
+            // debug[21] = (l < 10) ? ('0' + l) : ('A' + l - 10);
+            
+            // debug[22] = '\n'; debug[23] = 0;
+            // Printf(debug);
             u32 next = (mouseTail + 1) % MOUSE_BUFFER_SIZE;
             if (next != mouseHead) {
                 mouseBuffer[mouseTail].buttons = mousePacket[0] & 0x07;
